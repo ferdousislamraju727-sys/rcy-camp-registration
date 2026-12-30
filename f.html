@@ -1,0 +1,1627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Youth Red Crescent Camp - Registration | Govt. Bangla College</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Hind Siliguri for crisp Bengali rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        rcy: {
+                            red: '#DC143C',
+                            dark: '#C8102E',
+                            light: '#FFF1F2',
+                            border: '#FECDD3'
+                        },
+                        bkash: '#e2136e',
+                        nagad: '#f7941d',
+                        rocket: '#8c3494'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+                        bn: ['Hind Siliguri', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', 'Hind Siliguri', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* Custom Radio & Checkbox Card Active States */
+        input[type="radio"]:checked + .radio-card,
+        input[type="checkbox"]:checked + .checkbox-card {
+            border-color: #DC143C;
+            background-color: #FFF1F2;
+            color: #C8102E;
+            box-shadow: 0 4px 12px rgba(220, 20, 60, 0.12);
+        }
+        input[type="radio"]:checked + .radio-card .check-icon,
+        input[type="checkbox"]:checked + .checkbox-card .check-icon {
+            opacity: 1;
+            transform: scale(1);
+        }
+        /* Success check pop animation */
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            70% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop-in {
+            animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        /* Print Styles for Digital Registration Slip */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printableSlip, #printableSlip * {
+                visibility: visible;
+            }
+            #printableSlip {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none !important;
+                border: 2px solid #e2e8f0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Announcement Bar: Camp Duration & Fee -->
+    <div class="bg-rcy-dark text-white text-xs sm:text-sm font-medium py-2.5 px-4 shadow-sm no-print">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center font-bn">
+            <span class="inline-flex items-center gap-1.5 bg-white/15 border border-white/25 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider">
+                <i class="fa-regular fa-clock"></i> ক্যাম্প আপডেট
+            </span>
+            <span>
+                ক্যাম্পের মেয়াদ: <strong>৩ রাত ২ দিন (3 Nights, 2 Days)</strong> &nbsp;|&nbsp; রেজিস্ট্রেশন ফি: <strong>৩০০ টাকা (খাবার ও গেমসসহ)</strong>
+            </span>
+        </div>
+    </div>
+
+    <!-- Top Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm no-print">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div id="headerBrandTrigger" class="flex items-center gap-3 select-none cursor-default">
+                <!-- Inline SVG Red Crescent Emblem -->
+                <div class="w-10 h-10 rounded-full bg-red-50 border border-red-200 flex items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 text-rcy-red" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 2a10 10 0 1 0 9.65 12.66 8 8 0 1 1-9.31-10.31A9.93 9.93 0 0 0 12 2z"/>
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <div class="font-bold text-slate-900 text-sm sm:text-base">Youth Red Crescent Camp</div>
+                    <div class="text-[11px] text-slate-500 font-medium">Govt. Bangla College Unit</div>
+                </div>
+            </div>
+            <!-- Visible Admin Panel Button with Lock Icon -->
+            <div class="flex items-center gap-2">
+                <button type="button" id="openAdminBtn" onclick="openAdminPanel()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-rcy-dark border border-slate-200 hover:border-red-200 text-xs sm:text-sm font-semibold transition shadow-xs">
+                    <i class="fa-solid fa-lock text-[11px] opacity-80"></i>
+                    <span>Admin</span>
+                    <span class="hidden" id="navCountBadge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+
+        <!-- Hero Section -->
+        <section class="text-center mb-8 sm:mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-rcy-dark text-xs font-semibold uppercase tracking-wide mb-4">
+                <span class="w-2 h-2 rounded-full bg-rcy-red animate-pulse"></span>
+                Registration Open
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+                Youth Red Crescent Camp - Registration
+            </h1>
+            <p class="text-lg sm:text-xl font-bn font-semibold text-rcy-red mb-6">
+                সরকারি বাঙলা কলেজ যুব রেড ক্রিসেন্ট দল — ক্যাম্প রেজিস্ট্রেশন
+            </p>
+
+            <!-- Highlight Badges -->
+            <div class="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm">
+                <div class="inline-flex items-center gap-2 bg-red-50 border border-red-200 px-4 py-2 rounded-2xl shadow-sm font-semibold text-rcy-dark font-bn">
+                    <i class="fa-regular fa-clock text-rcy-red"></i>
+                    <span>৩ রাত ২ দিন (3 Nights, 2 Days)</span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-2xl shadow-sm font-medium text-slate-700">
+                    <i class="fa-solid fa-bangladeshi-taka-sign text-rcy-red"></i>
+                    <span>Registration Fee: <strong class="text-slate-900">৳300 BDT</strong></span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-2xl shadow-sm font-medium text-slate-700 font-bn">
+                    <i class="fa-solid fa-location-dot text-rcy-red"></i>
+                    <span>সরকারি বাঙলা কলেজ, ঢাকা (Room 120)</span>
+                </div>
+                <div class="inline-flex items-center gap-2 bg-white border border-slate-200 px-4 py-2 rounded-2xl shadow-sm font-medium text-slate-700">
+                    <i class="fa-solid fa-shirt text-rcy-red"></i>
+                    <span>Includes Camp T-Shirt</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Camp Facilities & Schedule Highlights (2-Column Showcase) -->
+        <section class="mb-8 sm:mb-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Meals Included Card -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-utensils"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 font-bn">খাবারের ব্যবস্থা</h3>
+                        <p class="text-xs text-slate-500">Meals Included in ৳300 Fee</p>
+                    </div>
+                </div>
+                <ul class="space-y-3 text-sm font-bn">
+                    <li class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-amber-500 shrink-0 mt-0.5">
+                            <i class="fa-solid fa-mug-hot text-xs"></i>
+                        </span>
+                        <div>
+                            <div class="font-bold text-slate-800">সকালের নাস্তা (Breakfast)</div>
+                            <p class="text-xs text-slate-500">প্রতিদিন স্বাস্থ্যসম্মত সকালের নাস্তা।</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-orange-500 shrink-0 mt-0.5">
+                            <i class="fa-solid fa-bowl-rice text-xs"></i>
+                        </span>
+                        <div>
+                            <div class="font-bold text-slate-800">দুপুরের খাবার (Lunch)</div>
+                            <p class="text-xs text-slate-500">পুষ্টিকর ও মানসম্মত দুপুরের খাবার।</p>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                        <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 flex items-center justify-center text-rcy-red shrink-0 mt-0.5">
+                            <i class="fa-solid fa-fire text-xs"></i>
+                        </span>
+                        <div>
+                            <div class="font-bold text-slate-800">রাতের খাবার (Dinner)</div>
+                            <p class="text-xs text-slate-500">ক্যাম্প ফায়ার ও বিশেষ রাতের খাবার।</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- 3 Camp Games Card -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col">
+                <div class="flex items-center gap-3 mb-4">
+                    <div class="w-10 h-10 rounded-xl bg-red-50 border border-red-200 text-rcy-red flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900 font-bn">ক্যাম্প গেমস ও খেলাধুলা</h3>
+                        <p class="text-xs text-slate-500">3 Exciting Camp Games</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3 flex-1">
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3 flex flex-col items-center justify-center text-center">
+                        <div class="w-11 h-11 rounded-full bg-white border border-slate-200 shadow-xs flex items-center justify-center text-xl mb-2">
+                            🏏
+                        </div>
+                        <div class="font-bold text-sm text-slate-900 font-bn">ক্রিকেট</div>
+                        <div class="text-[11px] text-slate-500 font-medium">Cricket</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3 flex flex-col items-center justify-center text-center">
+                        <div class="w-11 h-11 rounded-full bg-white border border-slate-200 shadow-xs flex items-center justify-center text-xl mb-2">
+                            ⚽
+                        </div>
+                        <div class="font-bold text-sm text-slate-900 font-bn">ফুটবল</div>
+                        <div class="text-[11px] text-slate-500 font-medium">Football</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-100 rounded-2xl p-3 flex flex-col items-center justify-center text-center">
+                        <div class="w-11 h-11 rounded-full bg-white border border-slate-200 shadow-xs flex items-center justify-center text-xl mb-2">
+                            🎯
+                        </div>
+                        <div class="font-bold text-sm text-slate-900 font-bn">ক্যারাম</div>
+                        <div class="text-[11px] text-slate-500 font-medium">Carrom</div>
+                    </div>
+                </div>
+                <p class="mt-4 text-xs text-center text-slate-500 font-bn bg-red-50/70 border border-red-100 rounded-xl py-2 px-3">
+                    নিচের ফর্মে আপনার পছন্দের এক বা একাধিক খেলা নির্বাচন করুন!
+                </p>
+            </div>
+        </section>
+
+        <!-- Toast / Inline Alert Message Box -->
+        <div id="alertBox" class="hidden mb-6 p-4 rounded-2xl border flex items-start gap-3 transition-all" role="alert">
+            <i id="alertIcon" class="fa-solid fa-circle-exclamation mt-0.5"></i>
+            <p id="alertText" class="text-sm font-medium flex-1"></p>
+            <button type="button" onclick="hideAlert()" class="text-current opacity-70 hover:opacity-100">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Registration Form Card -->
+        <form id="registrationForm" class="bg-white rounded-3xl border border-slate-200 shadow-lg shadow-slate-200/50 overflow-hidden" novalidate>
+            <!-- Red Accent Header Bar -->
+            <div class="h-2 bg-gradient-to-r from-rcy-dark via-rcy-red to-rose-500"></div>
+
+            <div class="p-6 sm:p-8 space-y-8">
+
+                <!-- Section 1: Personal Information -->
+                <div>
+                    <div class="flex items-center gap-2.5 pb-3 mb-5 border-b border-slate-100">
+                        <div class="w-8 h-8 rounded-lg bg-red-50 text-rcy-red flex items-center justify-center font-bold text-sm">1</div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900">Participant Details</h3>
+                            <p class="text-xs text-slate-500 font-bn">অংশগ্রহণকারীর ব্যক্তিগত তথ্য</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <!-- Full Name -->
+                        <div class="sm:col-span-2">
+                            <label for="fullName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                Full Name <span class="font-bn text-slate-500 font-normal">(পূর্ণ নাম)</span> <span class="text-rcy-red">*</span>
+                            </label>
+                            <div class="relative">
+                                <i class="fa-regular fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="fullName" name="fullName" required placeholder="Enter your full name"
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-rcy-red focus:ring-4 focus:ring-red-100 outline-none transition text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                Email Address <span class="font-bn text-slate-500 font-normal">(ইমেইল)</span> <span class="text-rcy-red">*</span>
+                            </label>
+                            <div class="relative">
+                                <i class="fa-regular fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="email" id="email" name="email" required placeholder="example@gmail.com"
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-rcy-red focus:ring-4 focus:ring-red-100 outline-none transition text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="phone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                Phone Number <span class="font-bn text-slate-500 font-normal">(ফোন নম্বর)</span> <span class="text-rcy-red">*</span>
+                            </label>
+                            <div class="relative">
+                                <i class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="tel" id="phone" name="phone" required placeholder="01XXXXXXXXX"
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-rcy-red focus:ring-4 focus:ring-red-100 outline-none transition text-sm">
+                            </div>
+                        </div>
+
+                        <!-- Category / Gender -->
+                        <div class="sm:col-span-2">
+                            <span class="block text-sm font-semibold text-slate-800 mb-2">
+                                Category / Gender <span class="font-bn text-slate-500 font-normal">(ক্যাটাগরি)</span> <span class="text-rcy-red">*</span>
+                            </span>
+                            <div class="grid grid-cols-2 gap-4">
+                                <label class="cursor-pointer relative">
+                                    <input type="radio" name="category" value="Male" class="sr-only" required>
+                                    <div class="radio-card border-2 border-slate-200 rounded-2xl p-4 flex items-center justify-center gap-3 transition hover:border-slate-300 bg-white">
+                                        <i class="fa-solid fa-mars text-xl"></i>
+                                        <div class="text-left">
+                                            <div class="font-bold text-sm">Male</div>
+                                            <div class="text-xs font-bn opacity-80">ছেলে</div>
+                                        </div>
+                                        <i class="check-icon fa-solid fa-circle-check text-rcy-red absolute top-2.5 right-2.5 opacity-0 scale-75 transition-all"></i>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer relative">
+                                    <input type="radio" name="category" value="Female" class="sr-only" required>
+                                    <div class="radio-card border-2 border-slate-200 rounded-2xl p-4 flex items-center justify-center gap-3 transition hover:border-slate-300 bg-white">
+                                        <i class="fa-solid fa-venus text-xl"></i>
+                                        <div class="text-left">
+                                            <div class="font-bold text-sm">Female</div>
+                                            <div class="text-xs font-bn opacity-80">মেয়ে</div>
+                                        </div>
+                                        <i class="check-icon fa-solid fa-circle-check text-rcy-red absolute top-2.5 right-2.5 opacity-0 scale-75 transition-all"></i>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- T-Shirt Size -->
+                        <div class="sm:col-span-2">
+                            <span class="block text-sm font-semibold text-slate-800 mb-2">
+                                T-Shirt Size <span class="font-bn text-slate-500 font-normal">(টি-শার্টের সাইজ)</span> <span class="text-rcy-red">*</span>
+                            </span>
+                            <div class="grid grid-cols-5 gap-2 sm:gap-3">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="tshirtSize" value="S" class="sr-only" required>
+                                    <div class="radio-card border-2 border-slate-200 rounded-xl py-3 text-center font-bold text-sm transition hover:border-slate-300">S</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="tshirtSize" value="M" class="sr-only" required>
+                                    <div class="radio-card border-2 border-slate-200 rounded-xl py-3 text-center font-bold text-sm transition hover:border-slate-300">M</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="tshirtSize" value="L" class="sr-only" required>
+                                    <div class="radio-card border-2 border-slate-200 rounded-xl py-3 text-center font-bold text-sm transition hover:border-slate-300">L</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="tshirtSize" value="XL" class="sr-only" required>
+                                    <div class="radio-card border-2 border-slate-200 rounded-xl py-3 text-center font-bold text-sm transition hover:border-slate-300">XL</div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="tshirtSize" value="XXL" class="sr-only" required>
+                                    <div class="radio-card border-2 border-slate-200 rounded-xl py-3 text-center font-bold text-sm transition hover:border-slate-300">XXL</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Games Selection -->
+                        <div class="sm:col-span-2">
+                            <div class="flex items-center justify-between flex-wrap gap-1 mb-2">
+                                <span class="block text-sm font-semibold text-slate-800">
+                                    Select Games <span class="font-bn text-slate-500 font-normal">(পছন্দের খেলা নির্বাচন করুন)</span>
+                                </span>
+                                <span class="text-xs text-slate-400 font-bn">এক বা একাধিক সিলেক্ট করতে পারবেন</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-3">
+                                <label class="cursor-pointer relative">
+                                    <input type="checkbox" name="games" value="Cricket" class="sr-only">
+                                    <div class="checkbox-card border-2 border-slate-200 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center gap-1.5 transition hover:border-slate-300 bg-white">
+                                        <span class="text-2xl">🏏</span>
+                                        <div class="text-center">
+                                            <div class="font-bold text-xs sm:text-sm font-bn">ক্রিকেট</div>
+                                            <div class="text-[11px] opacity-80">Cricket</div>
+                                        </div>
+                                        <i class="check-icon fa-solid fa-circle-check text-rcy-red absolute top-2 right-2 opacity-0 scale-75 transition-all"></i>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer relative">
+                                    <input type="checkbox" name="games" value="Football" class="sr-only">
+                                    <div class="checkbox-card border-2 border-slate-200 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center gap-1.5 transition hover:border-slate-300 bg-white">
+                                        <span class="text-2xl">⚽</span>
+                                        <div class="text-center">
+                                            <div class="font-bold text-xs sm:text-sm font-bn">ফুটবল</div>
+                                            <div class="text-[11px] opacity-80">Football</div>
+                                        </div>
+                                        <i class="check-icon fa-solid fa-circle-check text-rcy-red absolute top-2 right-2 opacity-0 scale-75 transition-all"></i>
+                                    </div>
+                                </label>
+
+                                <label class="cursor-pointer relative">
+                                    <input type="checkbox" name="games" value="Carrom" class="sr-only">
+                                    <div class="checkbox-card border-2 border-slate-200 rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center gap-1.5 transition hover:border-slate-300 bg-white">
+                                        <span class="text-2xl">🎯</span>
+                                        <div class="text-center">
+                                            <div class="font-bold text-xs sm:text-sm font-bn">ক্যারাম</div>
+                                            <div class="text-[11px] opacity-80">Carrom</div>
+                                        </div>
+                                        <i class="check-icon fa-solid fa-circle-check text-rcy-red absolute top-2 right-2 opacity-0 scale-75 transition-all"></i>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Payment System -->
+                <div>
+                    <div class="flex items-center justify-between flex-wrap gap-2 pb-3 mb-5 border-b border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-red-50 text-rcy-red flex items-center justify-center font-bold text-sm">2</div>
+                            <div>
+                                <h3 class="text-base sm:text-lg font-bold text-slate-900">Payment System</h3>
+                                <p class="text-xs text-slate-500 font-bn">পেমেন্ট তথ্য (রেজিস্ট্রেশন ফি: ৳৩০০)</p>
+                            </div>
+                        </div>
+                        <div class="bg-rcy-light border border-rcy-border text-rcy-dark px-3.5 py-1.5 rounded-xl text-sm font-bold flex items-center gap-1.5">
+                            <span>Fee:</span>
+                            <span class="text-base">৳300 BDT</span>
+                        </div>
+                    </div>
+
+                    <!-- Meal Inclusion Badge -->
+                    <div class="mb-5 bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-start sm:items-center gap-3">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <p class="text-xs sm:text-sm text-emerald-900 font-bn">
+                            <strong>৳৩০০ রেজিস্ট্রেশন ফি-তে অন্তর্ভুক্ত:</strong> সকালের নাস্তা (Breakfast), দুপুরের খাবার (Lunch), রাতের খাবার (Dinner) + ক্যাম্প গেমস ও টি-শার্ট।
+                        </p>
+                    </div>
+
+                    <!-- Payment Method Selector -->
+                    <div class="mb-5">
+                        <span class="block text-sm font-semibold text-slate-800 mb-2">
+                            Select Payment Method <span class="text-rcy-red">*</span>
+                        </span>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="cursor-pointer relative">
+                                <input type="radio" name="paymentMethod" value="bKash" class="sr-only" checked onchange="updatePaymentInstructions('bKash')">
+                                <div class="radio-card border-2 border-slate-200 rounded-2xl p-3 sm:p-4 text-center transition hover:border-slate-300 relative">
+                                    <span class="absolute -top-2 left-1/2 -translate-x-1/2 bg-bkash text-white text-[9px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm">Primary</span>
+                                    <div class="w-9 h-9 mx-auto rounded-lg bg-bkash text-white font-extrabold text-sm flex items-center justify-center mb-1.5 shadow-sm">bK</div>
+                                    <div class="font-bold text-xs sm:text-sm">bKash</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer relative">
+                                <input type="radio" name="paymentMethod" value="Nagad" class="sr-only" onchange="updatePaymentInstructions('Nagad')">
+                                <div class="radio-card border-2 border-slate-200 rounded-2xl p-3 sm:p-4 text-center transition hover:border-slate-300">
+                                    <div class="w-9 h-9 mx-auto rounded-lg bg-nagad text-white font-extrabold text-sm flex items-center justify-center mb-1.5 shadow-sm">N</div>
+                                    <div class="font-bold text-xs sm:text-sm">Nagad</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer relative">
+                                <input type="radio" name="paymentMethod" value="Rocket" class="sr-only" onchange="updatePaymentInstructions('Rocket')">
+                                <div class="radio-card border-2 border-slate-200 rounded-2xl p-3 sm:p-4 text-center transition hover:border-slate-300">
+                                    <div class="w-9 h-9 mx-auto rounded-lg bg-rocket text-white font-extrabold text-sm flex items-center justify-center mb-1.5 shadow-sm">R</div>
+                                    <div class="font-bold text-xs sm:text-sm">Rocket</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Prominent Online Payment Button -->
+                    <div class="mb-5">
+                        <button type="button" id="onlinePayBtn" onclick="openPaymentGateway()"
+                            class="w-full py-3.5 px-5 rounded-2xl text-white font-bold text-sm sm:text-base shadow-md transition transform active:scale-[0.99] flex items-center justify-center gap-2.5"
+                            style="background-color: #e2136e;">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span id="onlinePayBtnText">Pay ৳300 Online with bKash</span>
+                        </button>
+                        <div id="onlinePaidBadge" class="hidden mt-2.5 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm text-emerald-800">
+                            <span class="flex items-center gap-2 font-semibold">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i>
+                                Online Paid (Verified) &bull; TrxID: <strong id="verifiedTrxLabel" class="font-mono"></strong>
+                            </span>
+                            <span class="text-[11px] bg-emerald-200/80 text-emerald-900 font-bold px-2 py-0.5 rounded-full">Ready</span>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Manual Payment Instruction Box -->
+                    <div id="paymentInstructionBox" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-bold uppercase tracking-wider text-rcy-dark mb-1" id="payMethodLabel">bKash Send Money (Personal)</div>
+                                <p class="text-xs sm:text-sm text-slate-600 font-bn">
+                                    অথবা নিচের Personal নম্বরে <strong>৳৩০০</strong> Send Money করে Sender নম্বর ও Transaction ID (TrxID) লিখুন।
+                                </p>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white border border-slate-300 rounded-xl px-3.5 py-2 shrink-0">
+                                <span id="merchantNumber" class="font-mono font-bold text-slate-900 text-sm sm:text-base">01636998712</span>
+                                <button type="button" onclick="copyNumber()" class="text-slate-500 hover:text-rcy-red transition p-1" title="Copy Number">
+                                    <i class="fa-regular fa-copy"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="mt-3 pt-3 border-t border-slate-200 flex items-center gap-2 text-xs text-amber-700 font-medium">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span id="paymentStatusNote">Manual Payment Status: <strong>Pending</strong> (Verified by RCY Team after submission)</span>
+                        </div>
+                    </div>
+
+                    <!-- Sender Number & TrxID -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="senderNumber" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                Sender Number <span class="font-bn text-slate-500 font-normal">(যে নম্বর থেকে টাকা পাঠিয়েছেন)</span> <span class="text-rcy-red">*</span>
+                            </label>
+                            <div class="relative">
+                                <i class="fa-solid fa-mobile-screen-button absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="tel" id="senderNumber" name="senderNumber" required placeholder="01XXXXXXXXX"
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-rcy-red focus:ring-4 focus:ring-red-100 outline-none transition text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="trxId" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                Transaction ID (TrxID) <span class="text-rcy-red">*</span>
+                            </label>
+                            <div class="relative">
+                                <i class="fa-solid fa-receipt absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="trxId" name="trxId" required placeholder="e.g. 9J8K7L6M5N"
+                                    class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 focus:border-rcy-red focus:ring-4 focus:ring-red-100 outline-none transition text-sm uppercase font-mono">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2">
+                    <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-rcy-red hover:bg-rcy-dark text-white font-bold text-base shadow-lg shadow-red-600/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2.5">
+                        <i class="fa-solid fa-check-double"></i>
+                        <span>Complete Registration (৳300)</span>
+                    </button>
+                    <p class="text-center text-xs text-slate-400 mt-3">
+                        By submitting, you confirm that your payment and personal details are accurate.
+                    </p>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                <div>
+                    <h4 class="text-white font-bold text-base font-bn">যুব রেড ক্রিসেন্ট, সরকারি বাঙলা কলেজ দল</h4>
+                    <p class="text-sm text-slate-400 mt-1 font-bn">
+                        ইয়ুথ রুম (কক্ষ নং–১২০), প্রশাসনিক ভবন (নিচতলা), সরকারি বাঙলা কলেজ, মিরপুর-১, ঢাকা
+                    </p>
+                    <p class="text-xs text-slate-500 mt-0.5">
+                        Youth Red Crescent, Government Bangla College Team &bull; Youth Room (Room No-120), Admin Building (Ground Floor), Mirpur-1, Dhaka
+                    </p>
+                    <p class="text-xs text-red-300 font-semibold font-bn mt-1.5">
+                        <i class="fa-regular fa-clock mr-1"></i> ক্যাম্পের মেয়াদ: ৩ রাত ২ দিন (3 Nights, 2 Days)
+                    </p>
+                </div>
+                <div id="adminSecretTrigger" onclick="openAdminPanel()" class="text-xs text-slate-400 shrink-0 select-none hover:text-slate-300 transition" style="cursor: default;">
+                    &copy; 2026 Youth Red Crescent Camp. All rights reserved.
+                </div>
+            </div>
+        </div>
+        <!-- Bottom Dedicated Hotline Strip -->
+        <div class="bg-rcy-dark text-white border-t border-red-800/60 no-print">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 text-center font-bn">
+                <span class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold">
+                    <i class="fa-solid fa-headset text-red-200"></i>
+                    জরুরি প্রয়োজনে / হটলাইন (Hotline):
+                </span>
+                <div class="inline-flex items-center gap-2">
+                    <a href="tel:01620820008" class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 border border-white/25 text-white font-mono font-bold text-sm sm:text-base px-3 py-1 rounded-xl transition">
+                        <i class="fa-solid fa-phone-volume text-xs"></i>
+                        <span id="hotlineNumber">01620820008</span>
+                    </a>
+                    <button type="button" onclick="copyHotline()" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3 py-1.5 rounded-xl transition shadow-sm" title="Copy Hotline Number">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>Copy</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive 3-Step Online Payment Gateway Modal -->
+    <div id="paymentGatewayModal" class="fixed inset-0 z-[100] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
+            <!-- Dynamic Branded Header -->
+            <div id="gwHeader" class="p-5 text-white flex items-center justify-between" style="background-color: #e2136e;">
+                <div class="flex items-center gap-3">
+                    <div id="gwLogo" class="w-10 h-10 rounded-xl bg-white/20 border border-white/30 flex items-center justify-center font-extrabold text-base">bK</div>
+                    <div>
+                        <div id="gwTitle" class="font-bold text-base">bKash Online Payment</div>
+                        <div class="text-xs opacity-90">Youth Red Crescent Camp &bull; ৳300 BDT</div>
+                    </div>
+                </div>
+                <button type="button" onclick="closePaymentGateway()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6">
+                <!-- Step Indicator -->
+                <div class="flex items-center justify-center gap-2 mb-5 text-[11px] font-bold">
+                    <span id="gwDot1" class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white">1. Wallet</span>
+                    <span class="w-4 h-0.5 bg-slate-200"></span>
+                    <span id="gwDot2" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-400">2. OTP / PIN</span>
+                    <span class="w-4 h-0.5 bg-slate-200"></span>
+                    <span id="gwDot3" class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-400">3. Done</span>
+                </div>
+
+                <!-- Step 1: Wallet Number -->
+                <div id="gwStep1" class="space-y-4">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex items-center justify-between text-sm">
+                        <span class="text-slate-600 font-medium">Payable Amount</span>
+                        <span class="font-extrabold text-slate-900 text-base">৳300.00</span>
+                    </div>
+                    <div>
+                        <label for="gwWalletInput" class="block text-xs font-bold text-slate-700 mb-1.5">Your <span id="gwWalletLabel">bKash</span> Account Number</label>
+                        <input type="tel" id="gwWalletInput" placeholder="01XXXXXXXXX"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-200 outline-none font-mono text-sm">
+                        <p id="gwStep1Err" class="hidden text-xs font-semibold text-rcy-red mt-1.5">Please enter a valid 11-digit mobile number.</p>
+                    </div>
+                    <div class="flex gap-2.5 pt-1">
+                        <button type="button" onclick="closePaymentGateway()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">Cancel</button>
+                        <button type="button" id="gwNextBtn1" onclick="goToGwStep2()" class="flex-1 py-3 rounded-xl text-white font-bold text-sm transition shadow-sm" style="background-color: #e2136e;">Proceed</button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Demo OTP / PIN Verification -->
+                <div id="gwStep2" class="hidden space-y-4">
+                    <div class="text-center">
+                        <p class="text-xs text-slate-500">Enter the verification code sent to <strong id="gwConfirmPhone" class="font-mono text-slate-800"></strong></p>
+                        <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg py-1 px-2.5 mt-2 inline-block">
+                            Demo Mode: Enter any 4–6 digit PIN/OTP
+                        </p>
+                    </div>
+                    <div>
+                        <input type="password" id="gwOtpInput" maxlength="6" placeholder="• • • •"
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-slate-900 focus:ring-2 focus:ring-slate-200 outline-none font-mono text-center text-lg tracking-[0.5em]">
+                        <p id="gwStep2Err" class="hidden text-xs font-semibold text-rcy-red mt-1.5 text-center">Please enter at least 4 digits.</p>
+                    </div>
+                    <div class="flex gap-2.5 pt-1">
+                        <button type="button" onclick="backToGwStep1()" class="flex-1 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">Back</button>
+                        <button type="button" id="gwConfirmBtn" onclick="completeOnlinePayment()" class="flex-1 py-3 rounded-xl text-white font-bold text-sm transition shadow-sm" style="background-color: #e2136e;">Confirm ৳300</button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Success State -->
+                <div id="gwStep3" class="hidden text-center space-y-4 py-2">
+                    <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl animate-pop-in">
+                        <i class="fa-solid fa-check"></i>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-extrabold text-slate-900">Payment Successful!</h4>
+                        <p class="text-xs text-slate-500 mt-1">৳300 received via <strong id="gwSuccessMethod">bKash</strong></p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                        <div class="text-[10px] uppercase tracking-wider font-bold text-emerald-700">Auto-Generated TrxID</div>
+                        <div id="gwSuccessTrxId" class="text-xl font-mono font-extrabold text-emerald-900 mt-0.5">BKS0000000</div>
+                    </div>
+                    <button type="button" onclick="applyOnlinePaymentAndClose()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm">
+                        Continue to Submit Form
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal / Digital Registration Slip -->
+    <div id="confirmationModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div id="printableSlip" class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <!-- Slip Header -->
+            <div class="bg-rcy-red text-white p-6 text-center relative">
+                <div class="w-14 h-14 bg-white rounded-full mx-auto flex items-center justify-center shadow-md mb-3">
+                    <i class="fa-solid fa-circle-check text-3xl text-rcy-red"></i>
+                </div>
+                <h3 class="text-xl font-extrabold">Registration Successful!</h3>
+                <p class="text-red-100 text-sm font-bn mt-0.5">যুব রেড ক্রিসেন্ট ক্যাম্প — ডিজিটাল রেজিস্ট্রেশন স্লিপ</p>
+            </div>
+
+            <!-- Slip Body -->
+            <div class="p-6 space-y-4">
+                <div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-4 text-center">
+                    <div class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Registration / Update ID</div>
+                    <div id="slipRegId" class="text-2xl font-mono font-extrabold text-rcy-dark mt-0.5">RCY-CAMP-0000</div>
+                    <div class="text-xs font-semibold text-slate-600 font-bn mt-1">
+                        <i class="fa-regular fa-clock text-rcy-red mr-1"></i> ৩ রাত ২ দিন (3 Nights, 2 Days)
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-y-3 gap-x-4 text-sm">
+                    <div>
+                        <span class="block text-xs text-slate-400">Participant Name</span>
+                        <span id="slipName" class="font-bold text-slate-800">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-slate-400">Phone Number</span>
+                        <span id="slipPhone" class="font-mono font-bold text-slate-800">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-slate-400">Category</span>
+                        <span id="slipCategory" class="font-bold text-slate-800">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-slate-400">T-Shirt Size</span>
+                        <span id="slipTshirt" class="font-bold text-slate-800">-</span>
+                    </div>
+                    <div class="col-span-2">
+                        <span class="block text-xs text-slate-400">Selected Game(s) / নির্বাচিত খেলা</span>
+                        <span id="slipGames" class="font-bold text-rcy-dark">-</span>
+                    </div>
+                    <div class="col-span-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 text-xs text-emerald-900 font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-utensils text-emerald-600"></i>
+                        <span><strong>Meals:</strong> Breakfast, Lunch &amp; Dinner Included</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-slate-400">Payment Method</span>
+                        <span id="slipMethod" class="font-bold text-slate-800">-</span>
+                    </div>
+                    <div>
+                        <span class="block text-xs text-slate-400">Payment Mode</span>
+                        <span id="slipPaymentMode" class="font-bold text-slate-800">-</span>
+                    </div>
+                    <div class="col-span-2">
+                        <span class="block text-xs text-slate-400">Transaction ID (TrxID)</span>
+                        <span id="slipTrxId" class="font-mono font-bold text-slate-800">-</span>
+                    </div>
+                    <div class="col-span-2 flex items-center justify-between bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+                        <span class="text-xs font-semibold text-amber-900">Registration Fee: <strong>৳300 BDT</strong></span>
+                        <span id="slipStatusBadge" class="text-xs font-bold bg-amber-200 text-amber-900 px-2.5 py-0.5 rounded-full">Pending</span>
+                    </div>
+                </div>
+
+                <p class="text-[11px] text-center text-slate-400 pt-1 font-bn">
+                    ইয়ুথ রুম (কক্ষ নং–১২০), প্রশাসনিক ভবন (নিচতলা), সরকারি বাঙলা কলেজ, মিরপুর-১, ঢাকা
+                </p>
+
+                <!-- Action Buttons (hidden during print) -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-3 no-print">
+                    <button type="button" onclick="window.print()" class="flex-1 py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-print"></i>
+                        Print / Save Receipt
+                    </button>
+                    <button type="button" onclick="closeModalAndReset()" class="flex-1 py-3 px-4 rounded-xl bg-red-50 hover:bg-red-100 text-rcy-dark font-semibold text-sm flex items-center justify-center gap-2 transition">
+                        <i class="fa-solid fa-plus"></i>
+                        Register Another
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Password-Protected Admin Panel Drawer -->
+    <div id="adminDrawer" class="fixed inset-0 z-[9999] hidden no-print">
+        <!-- Backdrop -->
+        <div id="drawerBackdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+        <!-- Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-5xl bg-white shadow-2xl flex flex-col">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-clipboard-list text-rcy-red"></i>
+                        Admin Panel / Registered Participants
+                    </h3>
+                    <p class="text-xs text-slate-500">Approve participants, send confirmation emails &amp; sync with Google Sheets</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="adminLogoutBtn" type="button" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold transition">
+                        <i class="fa-solid fa-lock mr-1"></i> Lock / Logout
+                    </button>
+                    <button id="closeAdminBtn" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-200 flex items-center justify-center text-slate-600 transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Password Gate View (NO password hints displayed) -->
+            <div id="adminLoginView" class="flex-1 flex items-center justify-center p-6 bg-slate-50/50">
+                <div class="w-full max-w-sm bg-white border border-slate-200 rounded-3xl p-6 shadow-sm text-center">
+                    <div class="w-12 h-12 rounded-2xl bg-red-50 text-rcy-red flex items-center justify-center mx-auto mb-3 text-xl">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4 class="text-lg font-bold text-slate-900">Admin Access Required</h4>
+                    <p class="text-xs text-slate-500 mt-1 mb-5">Enter the admin password to manage registrations.</p>
+                    <form id="adminLoginForm" onsubmit="handleAdminLogin(event)" class="space-y-3 text-left">
+                        <div>
+                            <label for="adminPasswordInput" class="block text-xs font-semibold text-slate-700 mb-1">Password</label>
+                            <input type="password" id="adminPasswordInput" required placeholder="Enter Admin Password"
+                                class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-rcy-red focus:ring-4 focus:ring-red-100 outline-none text-sm">
+                        </div>
+                        <p id="adminLoginError" class="hidden text-xs font-semibold text-rcy-red">Incorrect password. Please try again.</p>
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-rcy-red hover:bg-rcy-dark text-white font-bold text-sm transition shadow-sm">
+                            <i class="fa-solid fa-right-to-bracket mr-1.5"></i> Unlock Admin Panel
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Unlocked Admin Content View -->
+            <div id="adminContentView" class="hidden flex-1 flex flex-col overflow-hidden">
+                <!-- Admin Toast / Feedback Banner -->
+                <div id="adminBanner" class="hidden mx-5 mt-4 p-3 rounded-xl border text-xs font-medium flex items-center justify-between gap-2">
+                    <span id="adminBannerText" class="flex-1"></span>
+                    <button type="button" onclick="document.getElementById('adminBanner').classList.add('hidden')" class="opacity-70 hover:opacity-100 shrink-0">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Stats Summary -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 p-5 border-b border-slate-100">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+                        <div class="text-[10px] font-semibold text-slate-500 uppercase">Total</div>
+                        <div id="totalCountStat" class="text-xl font-extrabold text-slate-900 mt-0.5">0</div>
+                    </div>
+                    <div class="bg-green-50 border border-green-100 rounded-2xl p-3">
+                        <div class="text-[10px] font-semibold text-green-700 uppercase">Approved</div>
+                        <div id="approvedCountStat" class="text-xl font-extrabold text-green-700 mt-0.5">0</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-3">
+                        <div class="text-[10px] font-semibold text-emerald-700 uppercase">Collected</div>
+                        <div id="totalAmountStat" class="text-xl font-extrabold text-slate-900 mt-0.5">৳0</div>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-100 rounded-2xl p-3">
+                        <div class="text-[10px] font-semibold text-blue-700 uppercase">Male</div>
+                        <div id="maleCountStat" class="text-xl font-extrabold text-blue-700 mt-0.5">0</div>
+                    </div>
+                    <div class="bg-pink-50 border border-pink-100 rounded-2xl p-3 col-span-2 sm:col-span-1">
+                        <div class="text-[10px] font-semibold text-pink-700 uppercase">Female</div>
+                        <div id="femaleCountStat" class="text-xl font-extrabold text-pink-700 mt-0.5">0</div>
+                    </div>
+                </div>
+
+                <!-- Collapsible Email & Sheet Sync Setup Panel -->
+                <div class="border-b border-slate-100 bg-slate-50/70">
+                    <button type="button" onclick="toggleSettingsPanel()" class="w-full px-5 py-3 flex items-center justify-between text-xs font-bold text-slate-700 hover:bg-slate-100 transition">
+                        <span class="flex items-center gap-2">
+                            <i class="fa-solid fa-envelope-circle-check text-rcy-red"></i>
+                            Email &amp; Sheet Sync Setup
+                            <span id="scriptStatusBadge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600">Not Configured</span>
+                        </span>
+                        <i id="settingsChevron" class="fa-solid fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div id="settingsPanel" class="hidden px-5 pb-4 pt-1 space-y-3">
+                        <div>
+                            <label for="gasUrlInput" class="block text-[11px] font-semibold text-slate-600 mb-1">
+                                Google Apps Script Web App URL (for saving to Google Sheets &amp; sending Approved confirmation emails)
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="url" id="gasUrlInput" placeholder="https://script.google.com/macros/s/XXXX/exec"
+                                    class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 focus:border-rcy-red focus:ring-2 focus:ring-red-100 outline-none text-xs font-mono bg-white">
+                                <button type="button" onclick="saveGasUrl()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shrink-0">
+                                    <i class="fa-solid fa-floppy-disk mr-1"></i> Save URL
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+                            <p class="text-[11px] text-slate-500">
+                                Deploy this script in Google Sheets (<em>Extensions &gt; Apps Script</em>) as a Web App (Anyone can access).
+                            </p>
+                            <button type="button" onclick="copyAppsScriptCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-rcy-dark border border-red-200 text-[11px] font-bold transition shrink-0">
+                                <i class="fa-regular fa-copy"></i>
+                                Copy Apps Script Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search & Actions Bar -->
+                <div class="px-5 py-3 bg-white border-b border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                    <div class="relative flex-1 max-w-sm">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                        <input type="text" id="adminSearchInput" oninput="renderParticipants()" placeholder="Search by ID, Name, Phone, TrxID..."
+                            class="w-full pl-9 pr-3 py-2 rounded-xl border border-slate-300 focus:border-rcy-red focus:ring-2 focus:ring-red-100 outline-none text-xs">
+                    </div>
+                    <div class="flex items-center gap-2 justify-end">
+                        <button type="button" onclick="exportToCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                            <i class="fa-solid fa-file-csv"></i>
+                            Export CSV
+                        </button>
+                        <button type="button" onclick="clearAllRecords()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold text-red-600 hover:bg-red-50 transition">
+                            <i class="fa-regular fa-trash-can"></i>
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Participants Table -->
+                <div class="flex-1 overflow-auto p-5">
+                    <div id="emptyState" class="text-center py-12 text-slate-400">
+                        <i class="fa-regular fa-folder-open text-4xl mb-3 opacity-50"></i>
+                        <p class="text-sm font-medium text-slate-500">No registrations found.</p>
+                        <p class="text-xs mt-1">Submitted registrations will appear here.</p>
+                    </div>
+                    <div id="tableWrapper" class="hidden overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                                    <th class="py-2.5 pr-3 font-semibold">Reg ID</th>
+                                    <th class="py-2.5 px-2 font-semibold">Participant</th>
+                                    <th class="py-2.5 px-2 font-semibold">Cat / Size</th>
+                                    <th class="py-2.5 px-2 font-semibold">Games</th>
+                                    <th class="py-2.5 px-2 font-semibold">Payment</th>
+                                    <th class="py-2.5 px-2 font-semibold">Status</th>
+                                    <th class="py-2.5 pl-2 text-right font-semibold">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="participantsTableBody" class="divide-y divide-slate-100"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'rcy_camp_registrations_v2';
+        const GAS_URL_KEY = 'rcy_camp_gas_url_v1';
+        const FEE_AMOUNT = 300;
+        const ADMIN_PASSWORD = atob('cmN5MTIw'); // Validates strictly against rcy120
+
+        let isAdminUnlocked = false;
+        let currentPaymentMethod = 'bKash';
+        let currentPaymentMode = 'Manual TrxID';
+        let verifiedTrxId = '';
+
+        const paymentConfig = {
+            bKash: {
+                name: 'bKash',
+                logo: 'bK',
+                color: '#e2136e',
+                prefix: 'BKS',
+                label: 'bKash Send Money (Personal)',
+                number: '01636998712'
+            },
+            Nagad: {
+                name: 'Nagad',
+                logo: 'N',
+                color: '#f7941d',
+                prefix: 'NGD',
+                label: 'Nagad Send Money (Personal)',
+                number: '01636998712'
+            },
+            Rocket: {
+                name: 'Rocket',
+                logo: 'R',
+                color: '#8c3494',
+                prefix: 'RKT',
+                label: 'Rocket Send Money (Personal)',
+                number: '01636998712'
+            }
+        };
+
+        // Update payment instruction box and online pay button
+        function updatePaymentInstructions(method) {
+            currentPaymentMethod = method || 'bKash';
+            const cfg = paymentConfig[currentPaymentMethod] || paymentConfig.bKash;
+
+            document.getElementById('payMethodLabel').textContent = cfg.label;
+            document.getElementById('merchantNumber').textContent = cfg.number;
+
+            const onlineBtn = document.getElementById('onlinePayBtn');
+            onlineBtn.style.backgroundColor = cfg.color;
+            document.getElementById('onlinePayBtnText').textContent = `Pay ৳300 Online with ${cfg.name}`;
+
+            // Reset verified badge if user switches method after verifying
+            if (verifiedTrxId && !verifiedTrxId.startsWith(cfg.prefix)) {
+                verifiedTrxId = '';
+                currentPaymentMode = 'Manual TrxID';
+                document.getElementById('onlinePaidBadge').classList.add('hidden');
+            }
+        }
+
+        // Open 3-Step Online Payment Gateway Modal
+        function openPaymentGateway() {
+            const cfg = paymentConfig[currentPaymentMethod] || paymentConfig.bKash;
+
+            document.getElementById('gwHeader').style.backgroundColor = cfg.color;
+            document.getElementById('gwLogo').textContent = cfg.logo;
+            document.getElementById('gwTitle').textContent = `${cfg.name} Online Payment`;
+            document.getElementById('gwWalletLabel').textContent = cfg.name;
+            document.getElementById('gwNextBtn1').style.backgroundColor = cfg.color;
+            document.getElementById('gwConfirmBtn').style.backgroundColor = cfg.color;
+
+            // Pre-fill phone if already entered
+            const formPhone = document.getElementById('senderNumber').value.trim() || document.getElementById('phone').value.trim();
+            document.getElementById('gwWalletInput').value = formPhone;
+            document.getElementById('gwOtpInput').value = '';
+            document.getElementById('gwStep1Err').classList.add('hidden');
+            document.getElementById('gwStep2Err').classList.add('hidden');
+
+            setGwStep(1);
+            document.getElementById('paymentGatewayModal').classList.remove('hidden');
+        }
+
+        function closePaymentGateway() {
+            document.getElementById('paymentGatewayModal').classList.add('hidden');
+        }
+
+        function setGwStep(step) {
+            ['gwStep1', 'gwStep2', 'gwStep3'].forEach((id, idx) => {
+                document.getElementById(id).classList.toggle('hidden', idx + 1 !== step);
+            });
+            ['gwDot1', 'gwDot2', 'gwDot3'].forEach((id, idx) => {
+                const el = document.getElementById(id);
+                if (idx + 1 <= step) {
+                    el.className = 'px-2.5 py-0.5 rounded-full bg-slate-900 text-white';
+                } else {
+                    el.className = 'px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-400';
+                }
+            });
+        }
+
+        function goToGwStep2() {
+            const wallet = document.getElementById('gwWalletInput').value.trim();
+            const err = document.getElementById('gwStep1Err');
+            if (!wallet || wallet.length < 11) {
+                err.classList.remove('hidden');
+                return;
+            }
+            err.classList.add('hidden');
+            document.getElementById('gwConfirmPhone').textContent = wallet;
+            setGwStep(2);
+        }
+
+        function backToGwStep1() {
+            setGwStep(1);
+        }
+
+        function completeOnlinePayment() {
+            const otp = document.getElementById('gwOtpInput').value.trim();
+            const err = document.getElementById('gwStep2Err');
+            if (!otp || otp.length < 4) {
+                err.classList.remove('hidden');
+                return;
+            }
+            err.classList.add('hidden');
+
+            const cfg = paymentConfig[currentPaymentMethod] || paymentConfig.bKash;
+            const randomPart = Math.random().toString(36).substring(2, 9).toUpperCase();
+            verifiedTrxId = `${cfg.prefix}${randomPart}`;
+            currentPaymentMode = 'Online Paid (Verified)';
+
+            document.getElementById('gwSuccessMethod').textContent = cfg.name;
+            document.getElementById('gwSuccessTrxId').textContent = verifiedTrxId;
+            setGwStep(3);
+        }
+
+        function applyOnlinePaymentAndClose() {
+            const wallet = document.getElementById('gwWalletInput').value.trim();
+            document.getElementById('senderNumber').value = wallet;
+            document.getElementById('trxId').value = verifiedTrxId;
+            document.getElementById('verifiedTrxLabel').textContent = verifiedTrxId;
+            document.getElementById('onlinePaidBadge').classList.remove('hidden');
+            document.getElementById('paymentStatusNote').innerHTML = 'Online Payment: <strong class="text-emerald-700">Verified</strong> (Ready to submit)';
+            closePaymentGateway();
+        }
+
+        // Clipboard helper (works inside iframes)
+        function copyTextFallback(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                return true;
+            } catch (err) {
+                console.error('Copy failed:', err);
+                return false;
+            }
+        }
+
+        function copyNumber() {
+            const num = document.getElementById('merchantNumber').textContent.trim();
+            if (copyTextFallback(num)) {
+                showAlert(`Number copied: ${num}`, 'success');
+            }
+        }
+
+        function copyHotline() {
+            const num = document.getElementById('hotlineNumber').textContent.trim();
+            if (copyTextFallback(num)) {
+                showAlert(`Hotline copied: ${num}`, 'success');
+            }
+        }
+
+        // Alert Box helpers
+        function showAlert(message, type = 'error') {
+            const box = document.getElementById('alertBox');
+            const text = document.getElementById('alertText');
+            const icon = document.getElementById('alertIcon');
+            text.textContent = message;
+            box.className = 'mb-6 p-4 rounded-2xl border flex items-start gap-3 transition-all ';
+            if (type === 'success') {
+                box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                icon.className = 'fa-solid fa-circle-check mt-0.5 text-emerald-600';
+            } else {
+                box.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+                icon.className = 'fa-solid fa-circle-exclamation mt-0.5 text-rcy-red';
+            }
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideAlert() {
+            document.getElementById('alertBox').classList.add('hidden');
+        }
+
+        // Storage helpers
+        function getRegistrations() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch {
+                return [];
+            }
+        }
+
+        function saveRegistrations(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function getGasUrl() {
+            return (localStorage.getItem(GAS_URL_KEY) || '').trim();
+        }
+
+        // Generate Unique Registration / Update ID (RCY-CAMP-XXXX)
+        function generateRegId() {
+            const existing = new Set(getRegistrations().map(r => r.id));
+            let id = '';
+            do {
+                const num = Math.floor(1000 + Math.random() * 9000);
+                id = `RCY-CAMP-${num}`;
+            } while (existing.has(id));
+            return id;
+        }
+
+        function closeModalAndReset() {
+            document.getElementById('confirmationModal').classList.add('hidden');
+            document.getElementById('registrationForm').reset();
+            verifiedTrxId = '';
+            currentPaymentMode = 'Manual TrxID';
+            document.getElementById('onlinePaidBadge').classList.add('hidden');
+            document.getElementById('paymentStatusNote').innerHTML = 'Manual Payment Status: <strong>Pending</strong> (Verified by RCY Team after submission)';
+            updatePaymentInstructions('bKash');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Handle Form Submission
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            hideAlert();
+
+            const name = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const categoryEl = document.querySelector('input[name="category"]:checked');
+            const tshirtEl = document.querySelector('input[name="tshirtSize"]:checked');
+            const selectedGames = Array.from(document.querySelectorAll('input[name="games"]:checked')).map(el => el.value);
+            const paymentMethodEl = document.querySelector('input[name="paymentMethod"]:checked');
+            const senderNumber = document.getElementById('senderNumber').value.trim();
+            const trxId = document.getElementById('trxId').value.trim().toUpperCase();
+
+            // Validation
+            if (!name) return showAlert('Please enter your Full Name.');
+            if (!email || !email.includes('@')) return showAlert('Please enter a valid Email Address.');
+            if (!phone || phone.length < 11) return showAlert('Please enter a valid Phone Number (e.g., 01XXXXXXXXX).');
+            if (!categoryEl) return showAlert('Please select your Category (Male or Female).');
+            if (!tshirtEl) return showAlert('Please select your T-Shirt Size.');
+            if (!senderNumber || senderNumber.length < 11) return showAlert('Please enter a valid Sender Number.');
+            if (!trxId || trxId.length < 4) return showAlert('Please enter your Payment Transaction ID (TrxID) or use Online Payment.');
+
+            const method = paymentMethodEl ? paymentMethodEl.value : 'bKash';
+            const paymentMode = (verifiedTrxId && trxId === verifiedTrxId) ? 'Online Paid (Verified)' : 'Manual TrxID';
+
+            const newEntry = {
+                id: generateRegId(),
+                name,
+                email,
+                phone,
+                category: categoryEl.value,
+                tshirt: tshirtEl.value,
+                games: selectedGames.length > 0 ? selectedGames.join(', ') : 'None Selected',
+                method,
+                paymentMode,
+                senderNumber,
+                trxId,
+                amount: FEE_AMOUNT,
+                status: 'Pending',
+                timestamp: new Date().toLocaleString()
+            };
+
+            const list = getRegistrations();
+            list.unshift(newEntry);
+            saveRegistrations(list);
+            renderParticipants();
+
+            // Auto-sync new registration to Google Sheets (if configured)
+            syncToGoogleScript({
+                action: 'register',
+                regId: newEntry.id,
+                name: newEntry.name,
+                email: newEntry.email,
+                phone: newEntry.phone,
+                category: newEntry.category,
+                tShirtSize: newEntry.tshirt,
+                games: newEntry.games,
+                paymentMethod: newEntry.method,
+                paymentMode: newEntry.paymentMode,
+                senderNumber: newEntry.senderNumber,
+                trxId: newEntry.trxId,
+                fee: newEntry.amount,
+                status: newEntry.status,
+                createdAt: newEntry.timestamp
+            });
+
+            // Populate Digital Slip Modal
+            document.getElementById('slipRegId').textContent = newEntry.id;
+            document.getElementById('slipName').textContent = newEntry.name;
+            document.getElementById('slipPhone').textContent = newEntry.phone;
+            document.getElementById('slipCategory').textContent = newEntry.category;
+            document.getElementById('slipTshirt').textContent = newEntry.tshirt;
+            document.getElementById('slipGames').textContent = newEntry.games;
+            document.getElementById('slipMethod').textContent = newEntry.method;
+            document.getElementById('slipPaymentMode').textContent = newEntry.paymentMode;
+            document.getElementById('slipTrxId').textContent = newEntry.trxId;
+
+            document.getElementById('confirmationModal').classList.remove('hidden');
+        });
+
+        // Admin Panel Controls
+        const adminDrawer = document.getElementById('adminDrawer');
+
+        function openAdminPanel() {
+            adminDrawer.classList.remove('hidden');
+            if (!isAdminUnlocked) {
+                document.getElementById('adminLoginView').classList.remove('hidden');
+                document.getElementById('adminContentView').classList.add('hidden');
+                document.getElementById('adminLogoutBtn').classList.add('hidden');
+            } else {
+                loadGasUrl();
+                renderParticipants();
+            }
+        }
+
+        // Keyboard shortcuts: Ctrl+Shift+A or Alt+A
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') || (e.altKey && e.key.toLowerCase() === 'a')) {
+                e.preventDefault();
+                openAdminPanel();
+            }
+        });
+
+        // Hidden backup trigger: Triple-click header logo/title
+        const headerBrandTrigger = document.getElementById('headerBrandTrigger');
+        if (headerBrandTrigger) {
+            let brandClickCount = 0;
+            let brandClickTimer = null;
+            headerBrandTrigger.addEventListener('click', () => {
+                brandClickCount++;
+                clearTimeout(brandClickTimer);
+                if (brandClickCount >= 3) {
+                    brandClickCount = 0;
+                    openAdminPanel();
+                } else {
+                    brandClickTimer = setTimeout(() => { brandClickCount = 0; }, 1500);
+                }
+            });
+        }
+
+        document.getElementById('closeAdminBtn').addEventListener('click', () => adminDrawer.classList.add('hidden'));
+        document.getElementById('drawerBackdrop').addEventListener('click', () => adminDrawer.classList.add('hidden'));
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pwd = document.getElementById('adminPasswordInput').value;
+            const errEl = document.getElementById('adminLoginError');
+            if (pwd === ADMIN_PASSWORD) {
+                isAdminUnlocked = true;
+                errEl.classList.add('hidden');
+                document.getElementById('adminLoginView').classList.add('hidden');
+                document.getElementById('adminContentView').classList.remove('hidden');
+                document.getElementById('adminLogoutBtn').classList.remove('hidden');
+                document.getElementById('adminPasswordInput').value = '';
+                loadGasUrl();
+                renderParticipants();
+            } else {
+                errEl.classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminUnlocked = false;
+            document.getElementById('adminContentView').classList.add('hidden');
+            document.getElementById('adminLoginView').classList.remove('hidden');
+            document.getElementById('adminLogoutBtn').classList.add('hidden');
+            document.getElementById('adminBanner').classList.add('hidden');
+        }
+
+        // Settings Panel & Google Apps Script Helpers
+        function loadGasUrl() {
+            const url = getGasUrl();
+            const input = document.getElementById('gasUrlInput');
+            const badge = document.getElementById('scriptStatusBadge');
+            if (input) input.value = url;
+            if (badge) {
+                if (url) {
+                    badge.textContent = 'Connected';
+                    badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700';
+                } else {
+                    badge.textContent = 'Not Configured';
+                    badge.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600';
+                }
+            }
+        }
+
+        function saveGasUrl() {
+            const input = document.getElementById('gasUrlInput');
+            const val = input.value.trim();
+            if (val && !val.startsWith('https://')) {
+                showAdminBanner('Please enter a valid https:// Google Apps Script Web App URL.', 'error');
+                return;
+            }
+            localStorage.setItem(GAS_URL_KEY, val);
+            loadGasUrl();
+            showAdminBanner(val ? 'Google Apps Script URL saved! Auto-sync & approval emails enabled.' : 'Google Apps Script URL cleared.', 'success');
+        }
+
+        function toggleSettingsPanel() {
+            document.getElementById('settingsPanel').classList.toggle('hidden');
+            document.getElementById('settingsChevron').classList.toggle('rotate-180');
+        }
+
+        function showAdminBanner(msg, type = 'success') {
+            const banner = document.getElementById('adminBanner');
+            const text = document.getElementById('adminBannerText');
+            text.textContent = msg;
+            banner.className = 'mx-5 mt-4 p-3 rounded-xl border text-xs font-medium flex items-center justify-between gap-2 ';
+            if (type === 'success') {
+                banner.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+            } else {
+                banner.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+            }
+            banner.classList.remove('hidden');
+        }
+
+        // Copy ready-to-use Google Apps Script code
+        function copyAppsScriptCode() {
+            const scriptCode = `function doPost(e) {
+  try {
+    var data = JSON.parse(e.postData.contents);
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow(['Reg ID', 'Name', 'Email', 'Phone', 'Category', 'T-Shirt Size', 'Games', 'Payment Method', 'Payment Mode', 'Sender Number', 'TrxID', 'Fee', 'Status', 'Created At']);
+    }
+
+    if (data.action === 'register') {
+      sheet.appendRow([
+        data.regId, data.name, data.email, data.phone, data.category,
+        data.tShirtSize, data.games, data.paymentMethod, data.paymentMode,
+        data.senderNumber, data.trxId, data.fee, 'Pending', data.createdAt
+      ]);
+    }
+
+    if (data.action === 'approve') {
+      var rows = sheet.getDataRange().getValues();
+      for (var i = 1; i < rows.length; i++) {
+        if (rows[i][0] === data.regId) {
+          sheet.getRange(i + 1, 13).setValue('Approved');
+          break;
+        }
+      }
+
+      var subject = 'RCY Camp Registration Approved - ' + data.regId;
+      var body = 'প্রিয় ' + data.name + ',\\n\\n' +
+        'অভিনন্দন! আপনার সরকারি বাঙলা কলেজ যুব রেড ক্রিসেন্ট ক্যাম্পের (৩ রাত ২ দিন) রেজিস্ট্রেশন সফলভাবে APPROVED হয়েছে।\\n\\n' +
+        'রেজিস্ট্রেশন আইডি: ' + data.regId + '\\n' +
+        'ক্যাটাগরি: ' + data.category + '\\n' +
+        'টি-শার্ট সাইজ: ' + data.tShirtSize + '\\n' +
+        'নির্বাচিত খেলা: ' + (data.games || 'None Selected') + '\\n' +
+        'পেমেন্ট: ' + data.paymentMethod + ' (' + data.paymentMode + ', TrxID: ' + data.trxId + ')\\n' +
+        'খাবার: সকালের নাস্তা, দুপুরের খাবার ও রাতের খাবার অন্তর্ভুক্ত\\n\\n' +
+        'স্থান: ইয়ুথ রুম (কক্ষ নং–১২০), প্রশাসনিক ভবন (নিচতলা), সরকারি বাঙলা কলেজ, মিরপুর-১, ঢাকা\\n' +
+        'জরুরি প্রয়োজনে / হটলাইন: 01620820008\\n\\n' +
+        '- যুব রেড ক্রিসেন্ট, সরকারি বাঙলা কলেজ দল';
+
+      MailApp.sendEmail(data.email, subject, body);
+    }
+
+    return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: err.toString() })).setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+            if (copyTextFallback(scriptCode)) {
+                showAdminBanner('Apps Script code copied! Paste it into Extensions > Apps Script in Google Sheets.', 'success');
+            } else {
+                showAdminBanner('Could not copy automatically. Please try again.', 'error');
+            }
+        }
+
+        // Send payload to Google Apps Script Web App
+        async function syncToGoogleScript(payload) {
+            const url = getGasUrl();
+            if (!url) return { synced: false, reason: 'no_url' };
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify(payload)
+                });
+                return { synced: true };
+            } catch (err) {
+                console.error('Google Script sync error:', err);
+                return { synced: false, reason: 'network_error' };
+            }
+        }
+
+        // Approve Registration & Send Confirmation Email
+        async function approveRegistration(regId) {
+            const list = getRegistrations();
+            const item = list.find(entry => entry.id === regId);
+            if (!item) return;
+
+            item.status = 'Approved';
+            saveRegistrations(list);
+            renderParticipants();
+
+            const result = await syncToGoogleScript({
+                action: 'approve',
+                regId: item.id,
+                name: item.name,
+                email: item.email,
+                phone: item.phone,
+                category: item.category,
+                tShirtSize: item.tshirt,
+                games: item.games || 'None Selected',
+                paymentMethod: item.method,
+                paymentMode: item.paymentMode || 'Manual TrxID',
+                trxId: item.trxId
+            });
+
+            if (result.synced) {
+                showAdminBanner(`Approved ${item.name} (${item.id})! Confirmation email sent via Google Apps Script.`, 'success');
+            } else if (result.reason === 'no_url') {
+                showAdminBanner(`Approved ${item.name} (${item.id}) locally. Click the Email icon to send manually, or add your Apps Script URL above for auto-email.`, 'success');
+            } else {
+                showAdminBanner(`Approved ${item.name} locally, but could not reach Google Apps Script. Use the Email icon to send manually.`, 'error');
+            }
+        }
+
+        // Delete a single registration
+        function deleteRegistration(regId) {
+            const list = getRegistrations().filter(entry => entry.id !== regId);
+            saveRegistrations(list);
+            renderParticipants();
+            showAdminBanner(`Deleted registration ${regId}.`, 'success');
+        }
+
+        // Build manual mailto fallback link
+        function buildMailtoHref(item) {
+            const subject = `RCY Camp Registration Approved - ${item.id}`;
+            const body = `প্রিয় ${item.name},\n\n` +
+                `অভিনন্দন! আপনার সরকারি বাঙলা কলেজ যুব রেড ক্রিসেন্ট ক্যাম্পের (৩ রাত ২ দিন) রেজিস্ট্রেশন সফলভাবে APPROVED হয়েছে।\n\n` +
+                `রেজিস্ট্রেশন আইডি: ${item.id}\n` +
+                `ক্যাটাগরি: ${item.category}\n` +
+                `টি-শার্ট সাইজ: ${item.tshirt}\n` +
+                `নির্বাচিত খেলা: ${item.games || 'None Selected'}\n` +
+                `পেমেন্ট: ${item.method} (${item.paymentMode || 'Manual TrxID'}, TrxID: ${item.trxId})\n` +
+                `খাবার: সকালের নাস্তা, দুপুরের খাবার ও রাতের খাবার অন্তর্ভুক্ত\n\n` +
+                `স্থান: ইয়ুথ রুম (কক্ষ নং–১২০), প্রশাসনিক ভবন (নিচতলা), সরকারি বাঙলা কলেজ, মিরপুর-১, ঢাকা\n` +
+                `জরুরি প্রয়োজনে / হটলাইন: 01620820008\n\n` +
+                `- যুব রেড ক্রিসেন্ট, সরকারি বাঙলা কলেজ দল`;
+            return `mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
+
+        // Render Participants Table & Stats with Search Filter
+        function renderParticipants() {
+            const allList = getRegistrations();
+            const count = allList.length;
+            const approvedCount = allList.filter(i => i.status === 'Approved').length;
+            const maleCount = allList.filter(i => i.category === 'Male').length;
+            const femaleCount = allList.filter(i => i.category === 'Female').length;
+
+            document.getElementById('navCountBadge').textContent = count;
+            document.getElementById('totalCountStat').textContent = count;
+            document.getElementById('approvedCountStat').textContent = approvedCount;
+            document.getElementById('totalAmountStat').textContent = `৳${(count * FEE_AMOUNT).toLocaleString()}`;
+            document.getElementById('maleCountStat').textContent = maleCount;
+            document.getElementById('femaleCountStat').textContent = femaleCount;
+
+            const query = (document.getElementById('adminSearchInput')?.value || '').trim().toLowerCase();
+            const list = query
+                ? allList.filter(item =>
+                    (item.id || '').toLowerCase().includes(query) ||
+                    (item.name || '').toLowerCase().includes(query) ||
+                    (item.phone || '').toLowerCase().includes(query) ||
+                    (item.trxId || '').toLowerCase().includes(query)
+                )
+                : allList;
+
+            const emptyState = document.getElementById('emptyState');
+            const tableWrapper = document.getElementById('tableWrapper');
+            const tbody = document.getElementById('participantsTableBody');
+
+            if (list.length === 0) {
+                emptyState.classList.remove('hidden');
+                tableWrapper.classList.add('hidden');
+                tbody.innerHTML = '';
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tableWrapper.classList.remove('hidden');
+
+            tbody.innerHTML = list.map(item => {
+                const isApproved = item.status === 'Approved';
+                const statusBadge = isApproved
+                    ? `<span class="inline-flex items-center gap-1 bg-green-100 text-green-800 text-[10px] font-bold px-2 py-0.5 rounded-full"><i class="fa-solid fa-circle-check"></i> Approved</span>`
+                    : `<span class="inline-flex items-center gap-1 bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full"><i class="fa-regular fa-clock"></i> Pending</span>`;
+                const approveBtn = isApproved
+                    ? `<span class="text-[11px] font-semibold text-green-700 px-1">Done</span>`
+                    : `<button type="button" onclick="approveRegistration('${item.id}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition shadow-xs whitespace-nowrap">
+                           <i class="fa-solid fa-check"></i> Approve
+                       </button>`;
+                const mailtoLink = `<a href="${buildMailtoHref(item)}" title="Send Confirmation Email" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                                        <i class="fa-regular fa-envelope"></i>
+                                    </a>`;
+                const deleteBtn = `<button type="button" onclick="deleteRegistration('${item.id}')" title="Delete" class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-red-50 hover:bg-red-100 text-rcy-red transition">
+                                       <i class="fa-regular fa-trash-can"></i>
+                                   </button>`;
+                return `
+                <tr class="hover:bg-slate-50 align-top">
+                    <td class="py-3 pr-3">
+                        <span class="text-[11px] font-mono font-bold text-rcy-dark whitespace-nowrap">${escapeHtml(item.id)}</span>
+                    </td>
+                    <td class="py-3 px-2">
+                        <div class="font-bold text-slate-900">${escapeHtml(item.name)}</div>
+                        <div class="text-[10px] text-slate-500">${escapeHtml(item.email)}</div>
+                        <div class="text-[10px] font-mono text-slate-500">${escapeHtml(item.phone)}</div>
+                    </td>
+                    <td class="py-3 px-2">
+                        <div class="text-slate-700 font-medium">${escapeHtml(item.category)}</div>
+                        <span class="inline-block bg-slate-100 text-slate-700 text-[11px] font-bold px-1.5 py-0.5 rounded mt-0.5">${escapeHtml(item.tshirt)}</span>
+                    </td>
+                    <td class="py-3 px-2">
+                        <span class="text-xs font-medium text-slate-700">${escapeHtml(item.games || 'None')}</span>
+                    </td>
+                    <td class="py-3 px-2">
+                        <div class="font-semibold text-slate-800">${escapeHtml(item.method)}</div>
+                        <div class="text-[10px] text-slate-500">${escapeHtml(item.paymentMode || 'Manual TrxID')}</div>
+                        <div class="text-[11px] font-mono font-bold text-slate-700">${escapeHtml(item.trxId)}</div>
+                    </td>
+                    <td class="py-3 px-2">
+                        ${statusBadge}
+                    </td>
+                    <td class="py-3 pl-2 text-right">
+                        <div class="inline-flex items-center gap-1.5 justify-end">
+                            ${approveBtn}
+                            ${mailtoLink}
+                            ${deleteBtn}
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // CSV Export
+        function exportToCSV() {
+            const list = getRegistrations();
+            if (list.length === 0) {
+                showAdminBanner('No registrations to export.', 'error');
+                return;
+            }
+            const headers = ['Reg ID', 'Name', 'Email', 'Phone', 'Category', 'T-Shirt Size', 'Selected Games', 'Payment Method', 'Payment Mode', 'Sender Number', 'TrxID', 'Fee (BDT)', 'Status', 'Date'];
+            const rows = list.map(i => [
+                i.id, i.name, i.email, i.phone, i.category, i.tshirt, i.games || 'None Selected',
+                i.method, i.paymentMode || 'Manual TrxID', i.senderNumber, i.trxId, i.amount, i.status || 'Pending', i.timestamp
+            ].map(val => `"${String(val).replace(/"/g, '""')}"`).join(','));
+
+            const csvContent = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'rcy_camp_registrations.csv';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
+        // Clear all stored records
+        function clearAllRecords() {
+            saveRegistrations([]);
+            renderParticipants();
+            showAdminBanner('All registrations cleared.', 'success');
+        }
+    </script>
+</body>
+</html>
